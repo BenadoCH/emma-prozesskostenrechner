@@ -101,23 +101,72 @@ with rate_col:
 
 st.markdown('<div class="small-note">Tipp: Zerlegen Sie den Prozess in möglichst kleine, wiederkehrende Arbeitsschritte und erfassen Sie deren durchschnittliche Bearbeitungszeit.</div>', unsafe_allow_html=True)
 
+# Prozessschritte bewusst mit fester Zeilenzahl editieren. Neue Zeilen werden über
+# einen separaten Button ergänzt. Das vermeidet die instabile Kombination aus
+# dynamischen Editor-Zeilen, internem Index und Streamlit-Reruns.
 editor_key = f"steps_editor_{st.session_state.editor_version}"
 edited_steps = st.data_editor(
-    st.session_state.steps,
-    num_rows="dynamic",
+    st.session_state.steps.reset_index(drop=True),
+    num_rows="fixed",
     hide_index=True,
     use_container_width=True,
     key=editor_key,
     column_config={
-        "Prozessschritt": st.column_config.TextColumn("Prozessschritt", width="large", required=False),
+        "Prozessschritt": st.column_config.TextColumn(
+            "Prozessschritt", width="large", required=False
+        ),
         "Dauer je Durchlauf (Min.)": st.column_config.NumberColumn(
-            "Dauer je Durchlauf (Min.)", min_value=0.0, step=0.05, format="%.2f", required=False
+            "Dauer je Durchlauf (Min.)",
+            min_value=0.0,
+            step=0.05,
+            format="%.2f",
+            required=False,
         ),
     },
 )
-st.session_state.steps = edited_steps.copy()
+# Den jeweils aktuellen Inhalt direkt sichern. Bei normalen Zelländerungen bleibt
+# der Widget-Key unverändert; dadurch bleiben Fokus und Eingaben stabil.
+st.session_state.steps = edited_steps.reset_index(drop=True).copy()
 
-with st.expander("Annahmen für EMMA anpassen", expanded=True):
+add_col, remove_col, _ = st.columns([1.25, 1.15, 3.4])
+with add_col:
+    add_step = st.button("+ Prozessschritt hinzufügen", use_container_width=True)
+with remove_col:
+    remove_step = st.button(
+        "Letzten Schritt entfernen",
+        use_container_width=True,
+        disabled=len(edited_steps) <= 1,
+    )
+
+if add_step:
+    next_no = len(edited_steps) + 1
+    st.session_state.steps = pd.concat(
+        [
+            edited_steps.reset_index(drop=True),
+            pd.DataFrame([
+                {
+                    "Prozessschritt": f"Prozessschritt {next_no}",
+                    "Dauer je Durchlauf (Min.)": 0.0,
+                }
+            ]),
+        ],
+        ignore_index=True,
+    )
+    # Nur bei einer echten Strukturänderung erhält der Editor einen neuen Key.
+    st.session_state.editor_version += 1
+    st.rerun()
+
+if remove_step:
+    st.session_state.steps = edited_steps.iloc[:-1].reset_index(drop=True).copy()
+    st.session_state.editor_version += 1
+    st.rerun()
+
+st.markdown(
+    '<div class="small-note">Navigation im Tabellenfeld: Mit <b>Tab</b> wechseln Sie in die nächste Zelle. Neue Prozessschritte werden bewusst über den Button ergänzt, damit Eingaben und Reihenfolge stabil bleiben.</div>',
+    unsafe_allow_html=True,
+)
+
+with st.expander("Annahmen für EMMA anpassen", expanded=False):
     c1, c2 = st.columns(2)
     with c1:
         capacity_pct = st.slider(

@@ -9,7 +9,7 @@ steps = pd.DataFrame([
     {"Prozessschritt": "4", "Dauer je Durchlauf (Min.)": 0.40},
     {"Prozessschritt": "5", "Dauer je Durchlauf (Min.)": 0.10},
 ])
-r = calculate(steps, 10_000, 60, 70, 0.70, 11_000, 5_000)
+r = calculate(steps, 24_000, 60, 70, 0.70, 12_500, 8_000)
 assert round(r.manual_hours_annual, 6) == 380
 assert round(r.manual_cost_annual, 6) == 22_800
 assert round(r.emma_hours_annual, 6) == 266
