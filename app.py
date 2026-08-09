@@ -117,7 +117,7 @@ edited_steps = st.data_editor(
 )
 st.session_state.steps = edited_steps.copy()
 
-with st.expander("Annahmen für EMMA anpassen", expanded=False):
+with st.expander("Annahmen für EMMA anpassen", expanded=True):
     c1, c2 = st.columns(2)
     with c1:
         capacity_pct = st.slider(
