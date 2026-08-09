@@ -10,8 +10,8 @@ Kompakter Streamlit-Rechner für `emma-solutions.ch`. Besucher erfassen einen Pr
 - Produktive EMMA-Verfügbarkeit: `70 %`
 - EMMA-Zeitfaktor: `0.70`
 - Prozessschritte: `Prozessschritt 1` bis `Prozessschritt 3`, jeweils `0.00` Minuten
-- Jahreslizenz: `CHF 12'500` (feste Modellannahme)
-- Einmalige Automatisierung: `CHF 8'000` (feste Modellannahme)
+- Jahreslizenz: `CHF 11'000` (feste Modellannahme)
+- Einmalige Automatisierung: `CHF 5'000` (feste Modellannahme)
 
 Der Button **Rechner zurücksetzen** stellt die editierbaren Standardwerte wieder her. Jahreslizenz und einmaliger Automatisierungsaufwand sind in der öffentlichen Version bewusst nicht editierbar.
 

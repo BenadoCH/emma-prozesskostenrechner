@@ -4,8 +4,8 @@ from dataclasses import dataclass
 import pandas as pd
 
 HOURS_PER_YEAR = 8760.0
-DEFAULT_ANNUAL_LICENSE = 12_500.0
-DEFAULT_SETUP_COST = 8_000.0
+DEFAULT_ANNUAL_LICENSE = 11_000.0
+DEFAULT_SETUP_COST = 5_000.0
 
 
 @dataclass(frozen=True)

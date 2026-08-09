@@ -21,6 +21,8 @@ DEFAULTS = {
     "manual_rate": 60.0,
     "capacity_pct": 70,
     "time_factor_pct": 70,
+    "annual_license": DEFAULT_ANNUAL_LICENSE,
+    "setup_cost": DEFAULT_SETUP_COST,
 }
 
 st.set_page_config(
@@ -135,13 +137,29 @@ with st.expander("Annahmen für EMMA anpassen", expanded=False):
             key="time_factor_pct",
             help="70 % bedeutet: EMMA benötigt rechnerisch 70 % der manuellen Bearbeitungszeit. Standard: Faktor 0,7.",
         )
+
+    c3, c4 = st.columns(2)
+    with c3:
+        annual_license = st.number_input(
+            "EMMA-Lizenzkosten p.a. (CHF)",
+            min_value=0.0,
+            step=500.0,
+            key="annual_license",
+            help="Jährliche Lizenzkosten, die für die Modellrechnung zugrunde gelegt werden. Standard: CHF 11'000.",
+        )
+    with c4:
+        setup_cost = st.number_input(
+            "Einmalige Automatisierungskosten (CHF)",
+            min_value=0.0,
+            step=500.0,
+            key="setup_cost",
+            help="Einmaliger Aufwand für die Einrichtung und Automatisierung des betrachteten Prozesses. Standard: CHF 5'000.",
+        )
+
     st.markdown(
-        f'<div class="small-note">Für die Modellrechnung werden eine EMMA-Jahreslizenz von <b>CHF {DEFAULT_ANNUAL_LICENSE:,.0f}</b> und ein einmaliger Automatisierungsaufwand von <b>CHF {DEFAULT_SETUP_COST:,.0f}</b> angesetzt.</div>'.replace(",", "’"),
+        '<div class="small-note">Diese Werte können an das konkrete Angebot bzw. den erwarteten Automatisierungsaufwand angepasst werden und fliessen direkt in Einsparpotenzial, Ergebnis im ersten Jahr und Amortisation ein.</div>',
         unsafe_allow_html=True,
     )
-
-annual_license = DEFAULT_ANNUAL_LICENSE
-setup_cost = DEFAULT_SETUP_COST
 
 result = calculate(
     edited_steps,

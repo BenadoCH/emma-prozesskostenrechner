@@ -24,8 +24,12 @@ default_steps = pd.DataFrame([
     {"Prozessschritt": "Prozessschritt 2", "Dauer je Durchlauf (Min.)": 0.0},
     {"Prozessschritt": "Prozessschritt 3", "Dauer je Durchlauf (Min.)": 0.0},
 ])
-d = calculate(default_steps, 10_000, 60, 70, 0.70, 12_500, 8_000)
+d = calculate(default_steps, 10_000, 60, 70, 0.70, 11_000, 5_000)
 assert d.manual_cost_annual == 0
 assert d.emma_cost_annual == 0
 assert d.capacity_usage == 0
 print("Alle Berechnungstests erfolgreich.")
+
+from calculator import DEFAULT_ANNUAL_LICENSE, DEFAULT_SETUP_COST
+assert DEFAULT_ANNUAL_LICENSE == 11_000
+assert DEFAULT_SETUP_COST == 5_000
